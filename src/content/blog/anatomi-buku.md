@@ -8,7 +8,6 @@ author: "lini"
 format: html
 ---
 <p>Apakah Anda pernah bertanya-tanya tentang apa yang sebenarnya ada di balik halaman-halaman sebuah buku? Buku mungkin terlihat seperti objek sederhana yang terdiri dari kertas yang dijilid menjadi satu, tetapi di balik penampilannya yang sederhana itu, terdapat sebuah struktur yang kompleks yang dikenal sebagai anatomi buku. Dalam artikel ini, kita akan menjelajahi lebih dalam tentang anatomi buku dan bagian-bagian yang membentuknya. Mulai dari sampul yang melindungi isi, halaman judul yang memberikan identitas, daftar isi yang memandu pembaca, hingga bab-bab yang membahas topik tertentu, kita akan melihat setiap elemen dengan cermat. Dengan memahami anatomi buku, kita akan mendapatkan wawasan tentang bagaimana buku dirancang dan diatur agar memberikan pengalaman membaca yang terstruktur dan menyenangkan. Bergabunglah dalam perjalanan ini untuk memahami lebih dalam tentang struktur yang ada di balik buku-buku yang kita nikmati setiap hari.</p>
-<p>Berikut gambaran umum anatomi buku yang dapat di lihat dari sampul sebuah buku.</p>
 <p>Buku umumnya terdiri dari beberapa bagian anatomi yang khas. Berikut ini adalah beberapa bagian yang umumnya ditemukan dalam buku.</p>
 <ul>
 <li>Sampul Depan: Bagian depan buku yang melindungi halaman-halaman di dalamnya. Sampul biasanya terbuat dari bahan yang lebih tebal dan sering memiliki desain, judul buku, dan gambar sampul yang menarik.</li>

@@ -1,0 +1,21 @@
+---
+import PostArchive from '../../../components/PostArchive.astro';
+import { getPosts, catSlug } from '../../../lib/posts';
+import { SITE } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const names = [...new Set(posts.flatMap((p) => p.data.categories))];
+  return names.flatMap((name) => {
+    const list = posts.filter((p) => p.data.categories.includes(name));
+    const last = Math.ceil(list.length / SITE.postsPerPage);
+    return Array.from({ length: last }, (_, i) => ({
+      params: { cat: catSlug(name), page: i === 0 ? undefined : `page/${i + 1}` },
+      props: { name, current: i + 1, last, posts: list.slice(i * SITE.postsPerPage, (i + 1) * SITE.postsPerPage) },
+    }));
+  });
+}
+const { name, current, last, posts } = Astro.props;
+---
+<PostArchive posts={posts} current={current} last={last} base={`/category/${Astro.params.cat}/`}
+  eyebrow="Kategori" heading={name} />

@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Content from '../components/Content.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (p) => p.data.slug !== 'beranda');
+  return pages.map((page) => ({ params: { slug: page.data.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const hero = page.data.template === 'hero';
+---
+<Base title={page.data.title} bodyClass={hero ? 'page-template-page-hero' : 'page-template-page-no-sidebar'}>
+  {hero ? (
+    <div class="page-hero-main" data-pagefind-body><Content entry={page} /></div>
+  ) : (
+    <div class="page-plain">
+      <h1>{page.data.title}</h1>
+      <div class="entry-content" data-pagefind-body><Content entry={page} /></div>
+    </div>
+  )}
+</Base>

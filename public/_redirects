@@ -1,0 +1,5 @@
+# Alamat lama WordPress
+/feed/            /rss.xml   301
+/feed             /rss.xml   301
+/wp-admin/*       /          302
+/wp-login.php     /          302

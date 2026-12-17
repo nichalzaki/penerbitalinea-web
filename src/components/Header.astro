@@ -1,0 +1,33 @@
+---
+import { SITE, NAV } from '../data/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : href.startsWith('/') && path.startsWith(href);
+---
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="/" class="custom-logo-link" rel="home">
+      <img src={SITE.logo} alt={SITE.name} width="128" height="38" />
+    </a>
+    <nav class="wp-block-navigation" aria-label="Menu utama">
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-utama">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+      <ul id="menu-utama">
+        {NAV.map((n) => (
+          <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+  (function () {
+    var h = document.getElementById('site-header');
+    var b = h.querySelector('.nav-toggle');
+    b.addEventListener('click', function () {
+      var open = h.classList.toggle('nav-open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>

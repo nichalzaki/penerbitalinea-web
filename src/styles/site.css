@@ -1,0 +1,83 @@
+/* Tambahan untuk versi Astro (pengganti fitur bawaan WordPress) */
+.site-header .custom-logo-link { display: block; flex-shrink: 0; }
+.site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; align-items: center; }
+.site-header nav a { display: block; }
+.site-header nav a[aria-current="page"] { background: var(--al-alight); color: var(--al-accent); }
+.nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--al-ink); }
+@media (max-width: 600px) {
+  .nav-toggle { display: block; }
+  .site-header nav ul {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--al-surface); border-bottom: 1px solid var(--al-border); padding: 8px 16px 16px; box-shadow: var(--al-shadow-md);
+  }
+  .site-header.nav-open nav ul { display: flex; }
+  .site-header nav a { padding: 12px 14px; }
+}
+
+/* Halaman tanpa sidebar & halaman hero */
+.page-plain { max-width: 1000px; margin: 0 auto; padding: 48px 24px 72px; }
+.page-plain > h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 40px; }
+.page-plain .wp-block-post-content { --content-size: 1000px; }
+.page-hero-main .wp-block-post-content { --content-size: 720px; }
+.page-hero-main .wp-block-post-content > * + * { margin-block-start: 0; }
+.page-hero-main .alignfull { width: 100%; box-sizing: border-box; }
+.page-hero-main .alignfull > .wp-block-group { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.page-hero-main .alignfull > .wp-block-group > * { margin: 0; }
+.page-hero-main .alinea-book-catalog { padding: 48px 24px !important; }
+.entry-content .wp-block-post-content { --content-size: 720px; }
+
+/* Kartu artikel */
+.post-card { display: flex; flex-direction: column; }
+.post-card .wp-block-post-featured-image { display: block; }
+.post-card__noimg {
+  aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center;
+  background: linear-gradient(135deg, var(--al-hero-bg1), var(--al-hero-bg2) 50%, var(--al-hero-bg3));
+  color: rgba(255,255,255,.85); font-family: var(--al-serif); font-weight: 700; font-size: 1.05rem; line-height: 1.35; text-decoration: none;
+}
+.post-card__noimg:hover { color: #fff; }
+.post-card .card-body > * + * { margin-top: 0; }
+.post-card .wp-block-post-terms a, .single-post-header .wp-block-post-terms a { color: var(--al-accent); text-decoration: none; }
+.post-meta-row { display: flex; gap: 8px; align-items: center; font-size: .78rem; color: var(--al-muted); }
+.post-meta-row .sep { color: var(--al-faint); }
+.archive-head { margin-bottom: 40px; }
+.archive-head .eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--al-accent); }
+.archive-head h1 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin: 8px 0; }
+.archive-head p { font-size: .95rem; color: var(--al-muted); }
+
+/* Pagination */
+.wp-block-query-pagination { display: flex; justify-content: center; flex-wrap: wrap; }
+.wp-block-query-pagination-numbers { display: flex; gap: 8px; }
+.wp-block-query-pagination-numbers .page-numbers { display: inline-block; }
+
+/* Artikel tunggal */
+.single-post-header .wp-block-post-terms { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.single-post-header h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-top: 12px; }
+.single-post-meta { font-size: .82rem; color: var(--al-muted); }
+.single-post-meta .author { font-weight: 600; color: var(--al-mid); }
+.single-post-meta .sep { color: var(--al-faint); }
+.post-tags { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--al-border); display: flex; flex-wrap: wrap; gap: 8px; font-size: .78rem; }
+.post-tags strong { color: var(--al-muted); }
+.post-nav { margin-top: 32px; display: flex; flex-direction: column; gap: 8px; font-size: .88rem; font-weight: 600; }
+.post-nav a { text-decoration: none; }
+
+/* Sidebar */
+.blog-sidebar > * + * { margin-top: 0; }
+.sidebar-search form, .search-page form { display: flex; gap: 8px; }
+.sidebar-search button, .search-page button {
+  border: 0; border-radius: var(--al-pill); background: var(--al-accent); color: #fff; padding: 0 16px; cursor: pointer; font-weight: 600;
+}
+.sidebar-latest { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: .82rem; }
+.sidebar-latest li { display: flex; gap: 12px; align-items: flex-start; }
+.sidebar-latest img { width: 60px; height: 44px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+.sidebar-latest a { color: var(--al-ink); text-decoration: none; font-weight: 600; line-height: 1.4; }
+.sidebar-latest a:hover { color: var(--al-accent); }
+.sidebar-latest time { display: block; color: var(--al-muted); font-size: .75rem; margin-top: 2px; }
+.sidebar-ikapi p { font-size: .8rem; color: var(--al-mid); }
+
+/* Pencarian (Pagefind) */
+.search-page { max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; }
+.search-page h1 { margin-bottom: 24px; }
+#search { --pagefind-ui-primary: #2c3e6b; --pagefind-ui-text: #111; --pagefind-ui-border: #ddd8cf; --pagefind-ui-border-radius: 12px; --pagefind-ui-font: 'Inter', system-ui, sans-serif; }
+.single-content-wrap > *, .content-sidebar-wrap > * { min-width: 0; }
+.entry-content img, .entry-content iframe, .entry-content video { max-width: 100%; height: auto; }
+.entry-content table { display: block; overflow-x: auto; }

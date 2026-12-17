@@ -1,0 +1,18 @@
+---
+interface Props { current: number; last: number; base: string }
+const { current, last, base } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+---
+{last > 1 && (
+  <nav class="wp-block-query-pagination" aria-label="Navigasi halaman" style="margin-top:40px;gap:8px">
+    {current > 1 && <a class="wp-block-query-pagination-previous" href={href(current - 1)}>← Sebelumnya</a>}
+    <div class="wp-block-query-pagination-numbers">
+      {Array.from({ length: last }, (_, i) => i + 1).map((n) =>
+        n === current
+          ? <span class="page-numbers current" aria-current="page">{n}</span>
+          : <a class="page-numbers" href={href(n)}>{n}</a>
+      )}
+    </div>
+    {current < last && <a class="wp-block-query-pagination-next" href={href(current + 1)}>Selanjutnya →</a>}
+  </nav>
+)}

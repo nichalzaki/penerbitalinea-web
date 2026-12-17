@@ -1,0 +1,14 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Content from '../components/Content.astro';
+import { SITE } from '../data/site';
+const home = await getEntry('pages', 'beranda');
+if (!home) throw new Error('src/content/pages/beranda.md tidak ditemukan');
+const config = { waNumber: SITE.waNumber, apiTimeout: 8000, allowedDomains: ['script.google.com', 'katalog.penerbitalinea.com'] };
+---
+<Base bodyClass="home page-template-page-hero">
+  <div class="page-hero-main"><Content entry={home} /></div>
+  <script is:inline define:vars={{ config }}>window.AlineaConfig = config;</script>
+  <script is:inline src="/js/book-catalog.js" defer></script>
+</Base>

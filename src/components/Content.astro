@@ -1,0 +1,11 @@
+---
+// Merender isi artikel/halaman: HTML mentah untuk hasil migrasi WordPress,
+// Markdown biasa untuk tulisan baru.
+import { render } from 'astro:content';
+const { entry } = Astro.props;
+const isHtml = entry.data.format === 'html';
+const { Content } = isHtml ? { Content: null } : await render(entry);
+---
+<div class="wp-block-post-content is-layout-constrained">
+  {isHtml ? <Fragment set:html={entry.body} /> : Content && <Content />}
+</div>

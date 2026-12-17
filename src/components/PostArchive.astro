@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import Sidebar from './Sidebar.astro';
+import type { Post } from '../lib/posts';
+interface Props { posts: Post[]; current: number; last: number; base: string; eyebrow: string; heading: string; intro?: string; title?: string }
+const { posts, current, last, base, eyebrow, heading, intro, title } = Astro.props;
+---
+<Base title={(title ?? heading) + (current > 1 ? ` – Halaman ${current}` : '')} bodyClass="archive-view">
+  <div class="content-sidebar-wrap">
+    <div class="content-area" data-pagefind-ignore>
+      <div class="archive-head">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1>{heading}</h1>
+        {intro && <p>{intro}</p>}
+      </div>
+      <div class="posts-grid">
+        {posts.map((p) => <PostCard post={p} />)}
+      </div>
+      {posts.length === 0 && <p class="has-text-align-center has-muted-color">Belum ada artikel. Nantikan tulisan kami segera!</p>}
+      <Pagination current={current} last={last} base={base} />
+    </div>
+    <Sidebar />
+  </div>
+</Base>

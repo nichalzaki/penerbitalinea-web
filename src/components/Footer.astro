@@ -1,0 +1,18 @@
+---
+import { SITE, FOOTER_LINKS } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><img src={SITE.footerLogo} alt={SITE.name} width="60" height="60" style="width:60px;height:auto;display:block" /></div>
+      <div class="footer-links">
+        {FOOTER_LINKS.map((l) => <p><a href={l.href}>{l.label}</a></p>)}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="has-faint-color" style="font-size:0.77rem">© {year} {SITE.name}. Hak cipta dilindungi undang-undang.</p>
+      <p class="footer-ikapi">Anggota IKAPI</p>
+    </div>
+  </div>
+</footer>

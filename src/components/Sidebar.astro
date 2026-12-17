@@ -1,0 +1,50 @@
+---
+import { getPosts, postUrl, formatDate, catSlug } from '../lib/posts';
+const posts = await getPosts();
+const counts = new Map<string, number>();
+posts.forEach((p) => p.data.categories.forEach((c) => counts.set(c, (counts.get(c) ?? 0) + 1)));
+const cats = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], 'id'));
+const latest = posts.slice(0, 5);
+---
+<aside class="blog-sidebar">
+  <div class="sidebar-widget sidebar-search">
+    <form action="/cari/" method="get" role="search">
+      <label class="screen-reader-text" for="sb-q">Cari Artikel</label>
+      <input class="wp-block-search__input" id="sb-q" type="search" name="q" placeholder="Cari artikel…" />
+      <button type="submit" aria-label="Cari">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="sidebar-widget sidebar-categories">
+    <h4 class="sidebar-widget-title">Kategori</h4>
+    <label class="screen-reader-text" for="sb-cat">Kategori</label>
+    <select id="sb-cat" class="postform" onchange="if(this.value)location.href=this.value">
+      <option value="">Pilih Kategori</option>
+      {cats.map(([c, n]) => <option value={`/category/${catSlug(c)}/`}>{c} ({n})</option>)}
+    </select>
+  </div>
+
+  <div class="sidebar-widget">
+    <h4 class="sidebar-widget-title">Artikel Terbaru</h4>
+    <ul class="sidebar-latest">
+      {latest.map((p) => (
+        <li>
+          {p.data.image && <img src={p.data.image} alt="" loading="lazy" />}
+          <div><a href={postUrl(p)}>{p.data.title}</a><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="sidebar-widget sidebar-cta">
+    <h4 class="sidebar-widget-title">Terbitkan Bukumu</h4>
+    <p>Punya naskah yang siap diterbitkan? Konsultasi gratis sekarang.</p>
+    <p><a href="/kirim-naskah/" class="cta-btn">Kirim Naskah →</a></p>
+  </div>
+
+  <div class="sidebar-widget sidebar-ikapi">
+    <p>Penerbit Alinea — Anggota IKAPI &amp; terdaftar di Perpustakaan Nasional RI</p>
+  </div>
+</aside>

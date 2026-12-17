@@ -1,0 +1,18 @@
+---
+import PostArchive from '../../components/PostArchive.astro';
+import { getPosts } from '../../lib/posts';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const last = Math.max(1, Math.ceil(posts.length / SITE.postsPerPage));
+  return Array.from({ length: last }, (_, i) => ({
+    params: { page: i === 0 ? undefined : `page/${i + 1}` },
+    props: { current: i + 1, last, posts: posts.slice(i * SITE.postsPerPage, (i + 1) * SITE.postsPerPage) },
+  }));
+}
+const { current, last, posts } = Astro.props;
+---
+<PostArchive posts={posts} current={current} last={last} base="/blog/"
+  title="Blog" eyebrow="Blog Penerbit Alinea" heading="Artikel & Wawasan"
+  intro="Tips penulisan, info penerbitan, dan wawasan dunia buku dari tim Penerbit Alinea." />

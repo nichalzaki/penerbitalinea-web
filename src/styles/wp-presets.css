@@ -1,0 +1,69 @@
+/* Dihasilkan dari theme.json alinea-blog-theme-v2: variabel & kelas preset WordPress */
+@font-face{font-family:Lora;font-weight:500;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v35/0QI6MX1D_JOuGQbT0gvTJPa787weuxJBkq0.woff2) format("woff2");}
+@font-face{font-family:Lora;font-weight:600;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v35/0QI6MX1D_JOuGQbT0gvTJPa787z6vBJBkq0.woff2) format("woff2");}
+@font-face{font-family:Lora;font-weight:700;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v35/0QI6MX1D_JOuGQbT0gvTJPa787_DvBJBkq0.woff2) format("woff2");}
+@font-face{font-family:Lora;font-weight:500;font-style:italic;font-display:swap;src:url(https://fonts.gstatic.com/s/lora/v35/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFoqF2mQ.woff2) format("woff2");}
+@font-face{font-family:Inter;font-weight:400 700;font-style:normal;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2) format("woff2");}
+:root{
+  --wp--preset--color--bg:#f6f4f0;
+  --wp--preset--color--bg-alt:#edeae4;
+  --wp--preset--color--surface:#ffffff;
+  --wp--preset--color--ink:#111111;
+  --wp--preset--color--mid:#444444;
+  --wp--preset--color--muted:#777777;
+  --wp--preset--color--faint:#aaaaaa;
+  --wp--preset--color--border:#ddd8cf;
+  --wp--preset--color--accent:#2c3e6b;
+  --wp--preset--color--accent-light:#edf1f8;
+  --wp--preset--color--accent-hover:#1e2d52;
+  --wp--preset--color--hero-dark:#1a2540;
+  --wp--preset--color--hero-mid:#2c3e6b;
+  --wp--preset--color--hero-light:#3d5499;
+  --wp--preset--color--wa-green:#25D366;
+  --wp--preset--font-size--small:0.8rem;
+  --wp--preset--font-size--medium:1rem;
+  --wp--preset--font-size--large:1.2rem;
+  --wp--preset--font-size--x-large:1.5rem;
+  --wp--preset--font-size--xx-large:2rem;
+  --wp--preset--font-size--hero:clamp(2rem, 5vw, 3.2rem);
+  --wp--preset--font-family--display:'Lora', Georgia, serif;
+  --wp--preset--font-family--body:'Inter', system-ui, sans-serif;
+}
+.has-bg-color{color:var(--wp--preset--color--bg) !important}
+.has-bg-background-color{background-color:var(--wp--preset--color--bg) !important}
+.has-bg-alt-color{color:var(--wp--preset--color--bg-alt) !important}
+.has-bg-alt-background-color{background-color:var(--wp--preset--color--bg-alt) !important}
+.has-surface-color{color:var(--wp--preset--color--surface) !important}
+.has-surface-background-color{background-color:var(--wp--preset--color--surface) !important}
+.has-ink-color{color:var(--wp--preset--color--ink) !important}
+.has-ink-background-color{background-color:var(--wp--preset--color--ink) !important}
+.has-mid-color{color:var(--wp--preset--color--mid) !important}
+.has-mid-background-color{background-color:var(--wp--preset--color--mid) !important}
+.has-muted-color{color:var(--wp--preset--color--muted) !important}
+.has-muted-background-color{background-color:var(--wp--preset--color--muted) !important}
+.has-faint-color{color:var(--wp--preset--color--faint) !important}
+.has-faint-background-color{background-color:var(--wp--preset--color--faint) !important}
+.has-border-color{color:var(--wp--preset--color--border) !important}
+.has-border-background-color{background-color:var(--wp--preset--color--border) !important}
+.has-accent-color{color:var(--wp--preset--color--accent) !important}
+.has-accent-background-color{background-color:var(--wp--preset--color--accent) !important}
+.has-accent-light-color{color:var(--wp--preset--color--accent-light) !important}
+.has-accent-light-background-color{background-color:var(--wp--preset--color--accent-light) !important}
+.has-accent-hover-color{color:var(--wp--preset--color--accent-hover) !important}
+.has-accent-hover-background-color{background-color:var(--wp--preset--color--accent-hover) !important}
+.has-hero-dark-color{color:var(--wp--preset--color--hero-dark) !important}
+.has-hero-dark-background-color{background-color:var(--wp--preset--color--hero-dark) !important}
+.has-hero-mid-color{color:var(--wp--preset--color--hero-mid) !important}
+.has-hero-mid-background-color{background-color:var(--wp--preset--color--hero-mid) !important}
+.has-hero-light-color{color:var(--wp--preset--color--hero-light) !important}
+.has-hero-light-background-color{background-color:var(--wp--preset--color--hero-light) !important}
+.has-wa-green-color{color:var(--wp--preset--color--wa-green) !important}
+.has-wa-green-background-color{background-color:var(--wp--preset--color--wa-green) !important}
+.has-small-font-size{font-size:var(--wp--preset--font-size--small) !important}
+.has-medium-font-size{font-size:var(--wp--preset--font-size--medium) !important}
+.has-large-font-size{font-size:var(--wp--preset--font-size--large) !important}
+.has-x-large-font-size{font-size:var(--wp--preset--font-size--x-large) !important}
+.has-xx-large-font-size{font-size:var(--wp--preset--font-size--xx-large) !important}
+.has-hero-font-size{font-size:var(--wp--preset--font-size--hero) !important}
+.has-display-font-family{font-family:var(--wp--preset--font-family--display) !important}
+.has-body-font-family{font-family:var(--wp--preset--font-family--body) !important}

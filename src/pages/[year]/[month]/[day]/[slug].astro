@@ -1,0 +1,48 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Sidebar from '../../../../components/Sidebar.astro';
+import Content from '../../../../components/Content.astro';
+import { getPosts, postUrl, readingTime, formatDate, catSlug, tagSlug, excerpt } from '../../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => {
+    const [, year, month, day, slug] = postUrl(post).split('/');
+    return { params: { year, month, day, slug }, props: { post, newer: posts[i - 1], older: posts[i + 1] } };
+  });
+}
+const { post, newer, older } = Astro.props;
+const d = post.data;
+---
+<Base title={d.title} description={excerpt(post, 30)} image={d.image} type="article" bodyClass="single-post-view">
+  <article>
+    <div class="single-post-header">
+      {d.categories.length > 0 && (
+        <div class="wp-block-post-terms">
+          {d.categories.map((c, i) => <>{i > 0 && ', '}<a href={`/category/${catSlug(c)}/`}>{c}</a></>)}
+        </div>
+      )}
+      <h1 data-pagefind-meta="title">{d.title}</h1>
+      <div class="single-post-meta">
+        <span class="author">{d.author}</span><span class="sep">·</span>
+        <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time><span class="sep">·</span>
+        <span class="alinea-reading-time">{readingTime(post)}</span>
+      </div>
+    </div>
+    <div class="single-content-wrap">
+      <div class="entry-content">
+        <div data-pagefind-body><Content entry={post} /></div>
+        {d.tags.length > 0 && (
+          <div class="post-tags"><strong>Tags:</strong>
+            {d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tag/${tagSlug(t)}/`}>{t}</a></>)}
+          </div>
+        )}
+        <nav class="post-nav" aria-label="Artikel lain">
+          {older && <a href={postUrl(older)}>← Artikel Sebelumnya: {older.data.title}</a>}
+          {newer && <a href={postUrl(newer)}>Artikel Selanjutnya: {newer.data.title} →</a>}
+        </nav>
+      </div>
+      <Sidebar />
+    </div>
+  </article>
+</Base>

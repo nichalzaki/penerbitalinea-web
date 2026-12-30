@@ -8,6 +8,11 @@ if (!home) throw new Error('src/content/pages/beranda.md tidak ditemukan');
 const config = { waNumber: SITE.waNumber, apiTimeout: 8000, allowedDomains: ['script.google.com', 'katalog.penerbitalinea.com'] };
 ---
 <Base bodyClass="home page-template-page-hero">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://script.google.com" crossorigin />
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  </Fragment>
   <div class="page-hero-main"><Content entry={home} /></div>
   <script is:inline define:vars={{ config }}>window.AlineaConfig = config;</script>
   <script is:inline src="/js/book-catalog.js" defer></script>

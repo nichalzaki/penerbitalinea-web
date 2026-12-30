@@ -29,9 +29,22 @@
 		return div.innerHTML;
 	}
 
+	// Thumbnail WebP ringan dari repo katalog (covers/thumb/*.webp); kalau belum ada, pakai sampul asli
+	function thumbUrl( u ) {
+		return /\/covers\/[^/]+\.(jpe?g|png|webp)$/i.test( u || '' ) && ! /\/covers\/thumb\//.test( u )
+			? u.replace( '/covers/', '/covers/thumb/' ).replace( /\.(jpe?g|png|webp)$/i, '.webp' ) : u;
+	}
+	window.alineaCoverFail = function ( img ) {
+		var orig = img.getAttribute( 'data-orig' );
+		if ( orig && ! img.getAttribute( 'data-tried' ) ) { img.setAttribute( 'data-tried', '1' ); img.src = orig; return; }
+		var d = document.createElement( 'div' ); d.className = 'book-card__no-cover';
+		var sp = document.createElement( 'span' ); sp.textContent = ( img.alt || '??' ).slice( 0, 2 );
+		d.appendChild( sp ); img.replaceWith( d );
+	};
+
 	function buildCard( book, index ) {
 		var cover = book.cover_image
-			? '<img src="' + escHtml( book.cover_image ) + '" alt="' + escHtml( book.title || 'Book cover' ) + '" loading="lazy" />'
+			? '<img src="' + escHtml( thumbUrl( book.cover_image ) ) + '" data-orig="' + escHtml( book.cover_image ) + '" alt="' + escHtml( book.title || 'Book cover' ) + '" width="320" height="480" loading="' + ( index < 4 ? 'eager' : 'lazy' ) + '" decoding="async"' + ( index < 2 ? ' fetchpriority="high"' : '' ) + ' onerror="alineaCoverFail(this)" />'
 			: '<div class="book-card__no-cover"><span>' + escHtml( ( book.title || '??' ).slice( 0, 2 ) ) + '</span></div>';
 
 		return '<article class="book-card" role="button" tabindex="0" data-book-index="' + index + '" aria-label="Lihat detail ' + escHtml( book.title || 'Buku' ) + '">'

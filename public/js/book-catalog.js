@@ -30,6 +30,8 @@
 	}
 
 	// Thumbnail WebP ringan dari repo katalog (covers/thumb/*.webp); kalau belum ada, pakai sampul asli
+	var COVER_V = '20261230'; // naikkan bila file sampul lama diganti
+	function cv( u ) { return /cdn\.jsdelivr\.net/.test( u || '' ) ? u + ( u.indexOf( '?' ) > -1 ? '&' : '?' ) + 'v=' + COVER_V : u; }
 	function thumbUrl( u ) {
 		return /\/covers\/[^/]+\.(jpe?g|png|webp)$/i.test( u || '' ) && ! /\/covers\/thumb\//.test( u )
 			? u.replace( '/covers/', '/covers/thumb/' ).replace( /\.(jpe?g|png|webp)$/i, '.webp' ) : u;
@@ -44,7 +46,7 @@
 
 	function buildCard( book, index ) {
 		var cover = book.cover_image
-			? '<img src="' + escHtml( thumbUrl( book.cover_image ) ) + '" data-orig="' + escHtml( book.cover_image ) + '" alt="' + escHtml( book.title || 'Book cover' ) + '" width="320" height="480" loading="' + ( index < 4 ? 'eager' : 'lazy' ) + '" decoding="async"' + ( index < 2 ? ' fetchpriority="high"' : '' ) + ' onerror="alineaCoverFail(this)" />'
+			? '<img src="' + escHtml( cv( thumbUrl( book.cover_image ) ) ) + '" data-orig="' + escHtml( cv( book.cover_image ) ) + '" alt="' + escHtml( book.title || 'Book cover' ) + '" width="320" height="480" loading="' + ( index < 4 ? 'eager' : 'lazy' ) + '" decoding="async"' + ( index < 2 ? ' fetchpriority="high"' : '' ) + ' onerror="alineaCoverFail(this)" />'
 			: '<div class="book-card__no-cover"><span>' + escHtml( ( book.title || '??' ).slice( 0, 2 ) ) + '</span></div>';
 
 		return '<article class="book-card" role="button" tabindex="0" data-book-index="' + index + '" aria-label="Lihat detail ' + escHtml( book.title || 'Buku' ) + '">'
@@ -112,7 +114,7 @@
 		if ( ! overlay ) return;
 
 		var cover = book.cover_image
-			? '<img src="' + escHtml( book.cover_image ) + '" alt="' + escHtml( book.title || 'Book cover' ) + '" />'
+			? '<img src="' + escHtml( cv( book.cover_image ) ) + '" alt="' + escHtml( book.title || 'Book cover' ) + '" />'
 			: '<div class="al-modal-no-cover"><span>' + escHtml( ( book.title || '??' ).slice( 0, 2 ) ) + '</span></div>';
 
 		var metaRows = '';

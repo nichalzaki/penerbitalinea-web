@@ -3,6 +3,10 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Content from '../components/Content.astro';
 import { SITE } from '../data/site';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Versi skrip katalog mengikuti isinya, supaya browser selalu memuat versi terbaru setelah diubah
+const jsVer = createHash('md5').update(readFileSync('public/js/book-catalog.js')).digest('hex').slice(0, 8);
 const home = await getEntry('pages', 'beranda');
 if (!home) throw new Error('src/content/pages/beranda.md tidak ditemukan');
 const config = { waNumber: SITE.waNumber, apiTimeout: 8000, allowedDomains: ['script.google.com', 'katalog.penerbitalinea.com'] };
@@ -15,5 +19,5 @@ const config = { waNumber: SITE.waNumber, apiTimeout: 8000, allowedDomains: ['sc
   </Fragment>
   <div class="page-hero-main"><Content entry={home} /></div>
   <script is:inline define:vars={{ config }}>window.AlineaConfig = config;</script>
-  <script is:inline src="/js/book-catalog.js" defer></script>
+  <script is:inline src={`/js/book-catalog.js?v=${jsVer}`} defer></script>
 </Base>

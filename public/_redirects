@@ -5,3 +5,13 @@
 /wp-login.php     /          302
 /sitemap_index.xml /sitemap-index.xml 301
 /sitemap.xml       /sitemap-index.xml 301
+
+# Toko WooCommerce lama → katalog (link di laporan ISBN Perpusnas dll.)
+/product/*          https://katalog.penerbitalinea.com/lama/:splat 301
+/product-category/* https://katalog.penerbitalinea.com/ 301
+/product-tag/*      https://katalog.penerbitalinea.com/ 301
+/shop               https://katalog.penerbitalinea.com/ 301
+/shop/*             https://katalog.penerbitalinea.com/ 301
+/cart/*             https://katalog.penerbitalinea.com/ 301
+/checkout/*         https://katalog.penerbitalinea.com/ 301
+/my-account/*       https://katalog.penerbitalinea.com/ 301

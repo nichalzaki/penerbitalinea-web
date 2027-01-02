@@ -151,7 +151,9 @@
 			+ '<h2 class="al-modal-title">' + escHtml( book.title || 'Buku' ) + '</h2>'
 			+ description
 			+ ( metaRows ? '<table class="al-modal-meta"><tbody>' + metaRows + '</tbody></table>' : '' )
-			+ '<div class="al-modal-actions">' + waBtn + '</div>'
+			+ '<div class="al-modal-actions">' + waBtn
+			+ ( book.slug ? '<a class="al-modal-wa-btn" style="background:#2c3e6b" href="https://katalog.penerbitalinea.com/buku/' + encodeURIComponent( book.slug ) + '/">Lihat di Katalog</a>' : '' )
+			+ '</div>'
 			+ '</div>';
 
 		overlay.classList.add( 'is-open' );

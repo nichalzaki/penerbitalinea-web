@@ -31,7 +31,11 @@
 
 	// Thumbnail WebP ringan dari repo katalog (covers/thumb/*.webp); kalau belum ada, pakai sampul asli
 	var COVER_V = '20261230'; // naikkan bila file sampul lama diganti
-	function cv( u ) { return /cdn\.jsdelivr\.net/.test( u || '' ) ? u + ( u.indexOf( '?' ) > -1 ? '&' : '?' ) + 'v=' + COVER_V : u; }
+	function cv( u ) {
+		// Sampul dari server katalog (Cloudflare), bukan jsDelivr yang membatasi ukuran repo 50 MB
+		var m = String( u || '' ).match( /^https:\/\/cdn\.jsdelivr\.net\/gh\/nichalzaki\/katalog-alinea@[^/]+(\/covers\/[^?#]+)/ );
+		return m ? 'https://katalog.penerbitalinea.com' + m[1].replace( /,/g, '%2C' ) + '?v=' + COVER_V : u;
+	}
 	function thumbUrl( u ) {
 		return /\/covers\/[^/]+\.(jpe?g|png|webp)$/i.test( u || '' ) && ! /\/covers\/thumb\//.test( u )
 			? u.replace( '/covers/', '/covers/thumb/' ).replace( /\.(jpe?g|png|webp)$/i, '.webp' ) : u;
